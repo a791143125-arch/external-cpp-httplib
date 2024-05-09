@@ -135,6 +135,11 @@
 #error Sorry, Visual Studio versions prior to 2015 are not supported
 #endif
 
+#ifdef _WIN32
+// Disable C4251 triggered by need to export all stl template classes
+#pragma warning(disable : 4251)
+#endif // ifdef _WIN32
+
 #pragma comment(lib, "ws2_32.lib")
 
 #ifdef _WIN64
@@ -824,7 +829,12 @@ ssize_t write_headers(Stream &strm, const Headers &headers);
 
 } // namespace detail
 
-class Server {
+/* in case belle-sip/defs.h is not included, define as empty */
+#ifndef BELLESIP_EXPORT
+#define BELLESIP_EXPORT
+#endif
+
+class BELLESIP_EXPORT Server {
 public:
   using Handler = std::function<void(const Request &, Response &)>;
 
